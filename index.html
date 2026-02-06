@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Lovely Cute Baby ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-brown: #8B7355;
+            --light-brown: #D7CEC7;
+            --dark-brown: #6F4E37;
+            --accent-brown: #A67C52;
+            --text-brown: #3E2D21;
+            --highlight: #C9A769;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+
+        body {
+            background-color: var(--light-brown);
+            color: var(--text-brown);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            transition: var(--transition);
+            background-image: radial-gradient(circle at 25% 25%, rgba(169, 124, 82, 0.1) 0%, transparent 55%),
+                              radial-gradient(circle at 75% 75%, rgba(111, 78, 55, 0.1) 0%, transparent 55%);
+            overflow-x: hidden;
+        }
+
+        body.hidden-bg {
+            background-color: var(--dark-brown);
+            background-image: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(111, 78, 55, 0.2);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(139, 115, 85, 0.2);
+            transition: var(--transition);
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, var(--primary-brown), var(--highlight), var(--primary-brown));
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            color: var(--dark-brown);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .header h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--highlight), transparent);
+            border-radius: 2px;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: var(--accent-brown);
+            font-style: italic;
+            margin-top: 20px;
+        }
+
+        .heart {
+            color: #e74c3c;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .question-card {
+            background-color: rgba(215, 206, 199, 0.7);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-left: 6px solid var(--primary-brown);
+            box-shadow: 0 8px 20px rgba(111, 78, 55, 0.08);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(111, 78, 55, 0.15);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .question-number {
+            background-color: var(--primary-brown);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 8px rgba(111, 78, 55, 0.3);
+        }
+
+        .difficulty {
+            font-size: 0.9rem;
+            padding: 5px 15px;
+            border-radius: 20px;
+            background-color: rgba(201, 167, 105, 0.3);
+            color: var(--dark-brown);
+            font-weight: 500;
+        }
+
+        .question-text {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            color: var(--text-brown);
+            line-height: 1.5;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .options-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .option {
+            background-color: white;
+            border: 2px solid var(--light-brown);
+            border-radius: 12px;
+            padding: 18px 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option:hover {
+            transform: translateX(8px);
+            border-color: var(--accent-brown);
+            background-color: rgba(139, 115, 85, 0.05);
+        }
+
+        .option.selected {
+            border-color: var(--primary-brown);
+            background-color: rgba(139, 115, 85, 0.1);
+            box-shadow: 0 0 0 3px rgba(139, 115, 85, 0.2);
+        }
+
+        .option-label {
+            background-color: var(--light-brown);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+            color: var(--dark-brown);
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .selected .option-label {
+            background-color: var(--primary-brown);
+            color: white;
+        }
+
+        .hint {
+            font-size: 0.95rem;
+            color: var(--accent-brown);
+            font-style: italic;
+            margin-top: 10px;
+            padding: 8px 15px;
+            background-color: rgba(201, 167, 105, 0.1);
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border-radius: 12px;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-back {
+            background-color: var(--light-brown);
+            color: var(--text-brown);
+        }
+
+        .btn-back:hover {
+            background-color: var(--accent-brown);
+            color: white;
+            transform: translateX(-5px);
+        }
+
+        .btn-submit {
+            background-color: var(--primary-brown);
+            color: white;
+            box-shadow: 0 6px 15px rgba(139, 115, 85, 0.4);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--dark-brown);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(111, 78, 55, 0.5);
+        }
+
+        .btn-submit:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .result-container {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .result-title {
+            font-size: 2.5rem;
+            color: var(--dark-brown);
+            margin-bottom: 20px;
+        }
+
+        .score-display {
+            font-size: 5rem;
+            font-weight: bold;
+            color: var(--primary-brown);
+            margin: 30px 0;
+            text-shadow: 3px 3px 0 rgba(111, 78, 55, 0.2);
+        }
+
+        .message {
+            font-size: 1.5rem;
+            color: var(--text-brown);
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .btn-reveal {
+            background-color: var(--highlight);
+            color: var(--text-brown);
+            margin: 30px auto;
+            padding: 18px 40px;
+            font-size: 1.3rem;
+        }
+
+        .btn-reveal:hover {
+            background-color: var(--accent-brown);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(169, 124, 82, 0.4);
+        }
+
+        .confetti {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background-color: var(--highlight);
+            border-radius: 50%;
+            opacity: 0;
+        }
+
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            color: var(--accent-brown);
+            font-size: 0.9rem;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background-color: var(--light-brown);
+            border-radius: 3px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-brown), var(--highlight));
+            width: 0%;
+            transition: width 0.8s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>For My Lovely Cute Baby <span class="heart">❤️</span></h1>
+            <p>Let See How Well My lil Cutie Know About Me... Cutieee</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+
+        <!-- Question 1 -->
+        <div class="question-card" id="question1">
+            <div class="question-header">
+                <div class="question-number">1</div>
+                <div class="difficulty">Use a bit of brain</div>
+            </div>
+            <div class="question-text">What is my favorite song?</div>
+            <div class="options-container">
+                <div class="option" data-value="lilith">
+                    <div class="option-label">A</div>
+                    <div class="option-text">Lilith</div>
+                </div>
+                <div class="option" data-value="lovely">
+                    <div class="option-label">B</div>
+                    <div class="option-text">Lovely</div>
+                </div>
+                <div class="option" data-value="tose">
+                    <div class="option-label">C</div>
+                    <div class="option-text">Tose Naina Lage</div>
+                </div>
+                <div class="option" data-value="pressure">
+                    <div class="option-label">D</div>
+                    <div class="option-text">Pressure</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="question-card hidden" id="question2">
+            <div class="question-header">
+                <div class="question-number">2</div>
+                <div class="difficulty">Hard</div>
+            </div>
+            <div class="question-text">What is my favorite food?</div>
+            <div class="options-container">
+                <div class="option" data-value="butter-chicken">
+                    <div class="option-label">A</div>
+                    <div class="option-text">Butter chicken and naan</div>
+                </div>
+                <div class="option" data-value="rice-water">
+                    <div class="option-label">B</div>
+                    <div class="option-text">Rice water with pickle</div>
+                </div>
+                <div class="option" data-value="biriyani">
+                    <div class="option-label">C</div>
+                    <div class="option-text">Chicken biriyani</div>
+                </div>
+                <div class="option" data-value="butter-chicken-poratta">
+                    <div class="option-label">D</div>
+                    <div class="option-text">Butter chicken with poratta</div>
+                </div>
+            </div>
+            <div class="hint">This one is tricky! Think about what I really crave...</div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="question-card hidden" id="question3">
+            <div class="question-header">
+                <div class="question-number">3</div>
+                <div class="difficulty">Hard</div>
+            </div>
+            <div class="question-text">What is my favorite sport?</div>
+            <div class="options-container">
+                <div class="option" data-value="volleyball">
+                    <div class="option-label">A</div>
+                    <div class="option-text">Volleyball</div>
+                </div>
+                <div class="option" data-value="football">
+                    <div class="option-label">B</div>
+                    <div class="option-text">Football</div>
+                </div>
+                <div class="option" data-value="badminton">
+                    <div class="option-label">C</div>
+                    <div class="option-text">Badminton</div>
+                </div>
+                <div class="option" data-value="none">
+                    <div class="option-label">D</div>
+                    <div class="option-text">None of the above</div>
+                </div>
+            </div>
+            <div class="hint">Do I even like sports? Hmm...</div>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="question-card hidden" id="question4">
+            <div class="question-header">
+                <div class="question-number">4</div>
+                <div class="difficulty">Hard - requires my lil cutie to use lil cute brain</div>
+            </div>
+            <div class="question-text">What is my favorite color?</div>
+            <div class="options-container">
+                <div class="option" data-value="forest-green">
+                    <div class="option-label">A</div>
+                    <div class="option-text">Forest green</div>
+                </div>
+                <div class="option" data-value="black">
+                    <div class="option-label">B</div>
+                    <div class="option-text">Black</div>
+                </div>
+                <div class="option" data-value="green-black">
+                    <div class="option-label">C</div>
+                    <div class="option-text">Forest green and black</div>
+                </div>
+                <div class="option" data-value="black-white">
+                    <div class="option-label">D</div>
+                    <div class="option-text">Black and white</div>
+                </div>
+            </div>
+            <div class="hint">Think about what colors I wear most often...</div>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="question-card hidden" id="question5">
+            <div class="question-header">
+                <div class="question-number">5</div>
+                <div class="difficulty">Very hard (seriously the hardest) </div>
+            </div>
+            <div class="question-text">My lovely wife is...</div>
+            <div class="options-container">
+                <div class="option" data-value="sonali">
+                    <div class="option-label">A</div>
+                    <div class="option-text">Sonali</div>
+                </div>
+                <div class="option" data-value="sonali2">
+                    <div class="option-label">B</div>
+                    <div class="option-text">Sonali</div>
+                </div>
+                <div class="option" data-value="sonali3">
+                    <div class="option-label">C</div>
+                    <div class="option-text">Sonali</div>
+                </div>
+                <div class="option" data-value="sonali4">
+                    <div class="option-label">D</div>
+                    <div class="option-text">Sonali</div>
+                </div>
+            </div>
+            <div class="hint">Hmm, I wonder what the answer could be... 🤔</div>
+        </div>
+
+        <!-- Actions -->
+        <div class="actions">
+            <button class="btn btn-back" id="backBtn">
+                <i class="fas fa-arrow-left"></i> Back
+            </button>
+            <button class="btn btn-submit" id="nextBtn">
+                Next <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- Results Section (Initially Hidden) -->
+        <div class="result-container hidden" id="resultContainer">
+            <h2 class="result-title">Quiz Completed! (Send ScreenShot) 🎉</h2>
+            <p class="message" id="resultMessage">Click the button below to reveal your score, my lil cutie!</p>
+            <button class="btn btn-reveal" id="revealBtn">
+                <i class="fas fa-gift"></i> Click to Reveal Your Score
+            </button>
+            <div class="score-display hidden" id="scoreDisplay">0/5</div>
+            <p class="message hidden" id="scoreMessage"></p>
+            <button class="btn btn-back hidden" id="retryBtn">
+                <i class="fas fa-redo"></i> Try Again
+            </button>
+        </div>
+    </div>
+
+
+    <script>
+        // Quiz data with correct answers
+        const quizData = [
+            {
+                question: 1,
+                correctAnswer: "lilith"
+            },
+            {
+                question: 2,
+                correctAnswer: "rice-water"
+            },
+            {
+                question: 3,
+                correctAnswer: "none"
+            },
+            {
+                question: 4,
+                correctAnswer: "black-white"
+            },
+            {
+                question: 5,
+                correctAnswer: "sonali" // All answers are correct for question 5
+            }
+        ];
+
+        // DOM Elements
+        const questionCards = document.querySelectorAll('.question-card');
+        const nextBtn = document.getElementById('nextBtn');
+        const backBtn = document.getElementById('backBtn');
+        const revealBtn = document.getElementById('revealBtn');
+        const retryBtn = document.getElementById('retryBtn');
+        const resultContainer = document.getElementById('resultContainer');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const scoreMessage = document.getElementById('scoreMessage');
+        const resultMessage = document.getElementById('resultMessage');
+        const progress = document.getElementById('progress');
+        const body = document.body;
+
+        // User answers storage
+        let userAnswers = [null, null, null, null, null];
+        let currentQuestion = 0;
+
+        // Initialize the quiz
+        function initQuiz() {
+            // Show first question
+            showQuestion(currentQuestion);
+            
+            // Update progress bar
+            updateProgress();
+            
+            // Add event listeners to options
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove selected class from all options in current question
+                    const questionId = this.closest('.question-card').id;
+                    const options = document.querySelectorAll(`#${questionId} .option`);
+                    options.forEach(opt => opt.classList.remove('selected'));
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    
+                    // Store the answer
+                    const questionNum = parseInt(questionId.replace('question', '')) - 1;
+                    userAnswers[questionNum] = this.getAttribute('data-value');
+                    
+                    // Enable next button if not on last question
+                    if (currentQuestion < 4) {
+                        nextBtn.disabled = false;
+                    }
+                });
+            });
+            
+            // Next button event listener
+            nextBtn.addEventListener('click', goToNextQuestion);
+            
+            // Back button event listener
+            backBtn.addEventListener('click', goToPreviousQuestion);
+            
+            // Reveal score button event listener
+            revealBtn.addEventListener('click', revealScore);
+            
+            // Retry button event listener
+            retryBtn.addEventListener('click', retryQuiz);
+        }
+
+        // Show a specific question
+        function showQuestion(index) {
+            // Hide all questions
+            questionCards.forEach(card => card.classList.add('hidden'));
+            
+            // Show the current question
+            questionCards[index].classList.remove('hidden');
+            
+            // Update button text if last question
+            if (index === 4) {
+                nextBtn.innerHTML = 'Submit <i class="fas fa-paper-plane"></i>';
+            } else {
+                nextBtn.innerHTML = 'Next <i class="fas fa-arrow-right"></i>';
+            }
+            
+            // Update back button visibility
+            backBtn.classList.toggle('hidden', index === 0);
+            
+            // Disable next button if no answer selected (except for last question)
+            const selectedOption = document.querySelector(`#question${index + 1} .option.selected`);
+            nextBtn.disabled = !selectedOption && index !== 4;
+            
+            // Update progress
+            updateProgress();
+        }
+
+        // Go to next question
+        function goToNextQuestion() {
+            if (currentQuestion < 4) {
+                currentQuestion++;
+                showQuestion(currentQuestion);
+            } else {
+                // Submit the quiz
+                submitQuiz();
+            }
+        }
+
+        // Go to previous question
+        function goToPreviousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion(currentQuestion);
+            }
+        }
+
+        // Submit the quiz
+        function submitQuiz() {
+            // Hide all questions and buttons
+            document.querySelector('.actions').classList.add('hidden');
+            questionCards.forEach(card => card.classList.add('hidden'));
+            
+            // Show result container
+            resultContainer.classList.remove('hidden');
+            
+            // Change background
+            body.classList.add('hidden-bg');
+        }
+
+        // Reveal the score
+        function revealScore() {
+            // Calculate score
+            let score = 0;
+            for (let i = 0; i < 5; i++) {
+                // For question 5, all answers are correct
+                if (i === 4) {
+                    score++;
+                } else if (userAnswers[i] === quizData[i].correctAnswer) {
+                    score++;
+                }
+            }
+            
+            // Display score
+            scoreDisplay.textContent = `${score}/5`;
+            scoreDisplay.classList.remove('hidden');
+            
+            // Display message based on score
+            let message = "";
+            if (score === 5) {
+                message = "Perfect! You know me better than I know myself! You're truly the best cute baby girl my lil sonali ever! ❤️";
+            } else if (score >= 3) {
+                message = "Good job! You know me pretty well, but there's still room to learn more about your dum boyfriend!";
+            } else {
+                message = "Hmm, seems like you need to pay more attention to your boyfriend! Time for some extra cuddles and conversations! 😉";
+            }
+            
+            scoreMessage.textContent = message;
+            scoreMessage.classList.remove('hidden');
+            
+            // Hide reveal button and show retry button
+            revealBtn.classList.add('hidden');
+            retryBtn.classList.remove('hidden');
+            
+            // Add confetti for good scores
+            if (score >= 3) {
+                createConfetti();
+            }
+        }
+
+        // Retry the quiz
+        function retryQuiz() {
+            // Reset quiz state
+            currentQuestion = 0;
+            userAnswers = [null, null, null, null, null];
+            
+            // Reset UI
+            document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+            resultContainer.classList.add('hidden');
+            document.querySelector('.actions').classList.remove('hidden');
+            scoreDisplay.classList.add('hidden');
+            scoreMessage.classList.add('hidden');
+            revealBtn.classList.remove('hidden');
+            retryBtn.classList.add('hidden');
+            
+            // Reset background
+            body.classList.remove('hidden-bg');
+            
+            // Show first question
+            showQuestion(currentQuestion);
+        }
+
+        // Update progress bar
+        function updateProgress() {
+            const progressPercentage = ((currentQuestion + 1) / 5) * 100;
+            progress.style.width = `${progressPercentage}%`;
+        }
+
+        // Create confetti animation
+        function createConfetti() {
+            const container = document.querySelector('.container');
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                
+                // Random position
+                const left = Math.random() * 100;
+                const size = Math.random() * 10 + 5;
+                
+                // Random color from theme
+                const colors = ['#8B7355', '#D7CEC7', '#6F4E37', '#A67C52', '#C9A769'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Set styles
+                confetti.style.left = `${left}%`;
+                confetti.style.width = `${size}px`;
+                confetti.style.height = `${size}px`;
+                confetti.style.backgroundColor = color;
+                
+                // Add to container
+                container.appendChild(confetti);
+                
+                // Animate
+                const animation = confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 2000 + 1000,
+                    delay: Math.random() * 500
+                });
+                
+                // Remove after animation
+                animation.onfinish = () => confetti.remove();
+            }
+        }
+
+        // Initialize the quiz when page loads
+        document.addEventListener('DOMContentLoaded', initQuiz);
+    </script>
+</body>
+</html>
